@@ -1,0 +1,17 @@
+{
+  "first_load": {
+    "input_rows": 5840,
+    "core_rows": 5840,
+    "mart_rows": 730,
+    "revenue": 896444518.0,
+    "contribution": 241820251.2
+  },
+  "repeated_load": {
+    "input_rows": 5840,
+    "core_rows": 5840,
+    "mart_rows": 730,
+    "revenue": 896444518.0,
+    "contribution": 241820251.2
+  },
+  "idempotent": true
+}

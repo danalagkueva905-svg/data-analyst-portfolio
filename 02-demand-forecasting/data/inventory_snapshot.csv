@@ -1,0 +1,17 @@
+sku,marketplace,on_hand,confirmed_inbound,lead_days,pack_size
+CF-001,Marketplace A,1703,543,7,12
+CF-002,Marketplace A,1385,98,7,12
+CF-003,Marketplace A,550,14,7,12
+CF-004,Marketplace A,2488,150,7,12
+CF-005,Marketplace A,1018,477,7,12
+CF-006,Marketplace A,312,547,7,12
+CF-007,Marketplace A,2357,269,7,12
+CF-008,Marketplace A,712,243,7,12
+CF-001,Marketplace B,1954,83,7,12
+CF-002,Marketplace B,618,124,7,12
+CF-003,Marketplace B,891,600,7,12
+CF-004,Marketplace B,2179,380,7,12
+CF-005,Marketplace B,723,11,7,12
+CF-006,Marketplace B,206,38,7,12
+CF-007,Marketplace B,2464,386,7,12
+CF-008,Marketplace B,831,40,7,12
