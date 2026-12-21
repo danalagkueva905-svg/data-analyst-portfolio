@@ -1,33 +1,34 @@
-# Assortment Analytics · ABC/XYZ
+# Ассортиментная аналитика · ABC/XYZ
 
-Identify revenue concentration, stability of demand and candidates for availability or assortment review.
+Оценка концентрации выручки, стабильности спроса и приоритетов управления ассортиментом.
 
-[← Portfolio](../README.md) · [Open analysis notebook](notebooks/analysis.ipynb) · [Source code](src/) · [Results](reports/) · [Data](data/)
+[← Портфолио](../README.md) · [Ноутбук](notebooks/analysis.ipynb) · [Код](src/) · [Результаты](reports/) · [Данные](data/)
 
-> **Snapshot:** **30.85% of revenue** concentrated in the two highest-revenue products.
+> **30,85% выручки** приходится на два наиболее продаваемых в денежном выражении товара.
 >
-> Independent case using synthetic data; not a deployed employer project or realized business result.
+> Самостоятельный портфельный кейс на синтетических данных, не проект работодателя и не фактически достигнутый коммерческий результат.
 
 ---
 
-## Business question
+## Задача
+Определить концентрацию выручки, изменчивость продаж и приоритеты управления SKU на двух маркетплейсах.
 
-Identify revenue concentration, sales variability and portfolio actions at SKU level across both marketplaces.
+## Подход
+- ABC по доле выручки: товар, пересекающий 80%, включается в A; пересекающий 95% — в B; остальные — C.
+- XYZ по коэффициенту вариации продаж полных недель без дефицита: X ≤15%, Y ≤30%, Z >30%; U — недостаточно истории.
+- Дополнительно анализируются маржинальность и доля дефицита. Правила выделяют товары для проверки доступности и ассортимента.
 
-## Approach and results
+## Результаты
+На два товара приходится 30,85% выручки. Все восемь синтетических SKU при выбранных порогах имеют стабильный спрос без цензурирования. В категории C нет товаров из-за малого ассортимента и правила включения пограничного товара; это результат расчёта.
 
-- ABC ranks by revenue share. A includes the crossing item at 80%; B includes the crossing item at 95%; C is remaining.
-- XYZ uses coefficient of variation of full, non-stockout weekly demand: X ≤15%, Y ≤30%, Z >30%; U insufficient history.
-- Overlay contribution margin and stockout rate; propose rule-based availability and assortment reviews.
+## Ограничения
+Исключение недель с дефицитом может смещать выборку к низкому спросу. Коэффициент вариации чувствителен к сезонности, пороги ABC — параметры политики. Нельзя выводить товары из ассортимента только по классу; следует учитывать регионы, стратегическую роль и замещение.
 
-**Results:** top two products account for 30.85% of revenue. All eight fictional SKUs have stable non-censored demand under the selected thresholds. No C items occur under this small portfolio and crossing-item convention; this is a result, not a missing category.
+![Концентрация выручки и ABC-классы](reports/figures/pareto.png)
 
-**Limitations:** censoring may select unusually low-demand weeks; CV is sensitive to seasonality; ABC thresholds are policy parameters. Do not delist solely by category. Add regional demand, strategic role and substitution to production decisions.
+![Матрица выручки и маржинальности](reports/figures/portfolio.png)
 
-![ABC revenue concentration](reports/figures/pareto.png)
-![Revenue and margin portfolio matrix](reports/figures/portfolio.png)
-
-## Reproduce
+## Воспроизведение
 
 ```bash
 python -m venv .venv
@@ -39,9 +40,9 @@ python -m unittest discover -s tests -v
 jupyter lab
 ```
 
-Open [analysis notebook](notebooks/analysis.ipynb). The notebook runs the analytical pipeline and displays results. Source data and dictionary are in `data/`, outputs are in `reports/`; `src/` contains code and a deterministic data generator. All prices and metrics are illustrative.
+Откройте [ноутбук с анализом](notebooks/analysis.ipynb). Ноутбук запускает аналитический пайплайн и отображает результаты.
 
-## Output tables
+## Результаты в файлах
 
 - [abc_xyz.csv](reports/abc_xyz.csv)
 - [matrix.csv](reports/matrix.csv)

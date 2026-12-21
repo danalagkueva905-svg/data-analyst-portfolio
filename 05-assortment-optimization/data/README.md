@@ -1,2 +1,5 @@
-# Data provenance
-Fully synthetic coffee retail data; the same 5,840 date × SKU × marketplace observations as the pricing case (2025, 8 products, 2 fictional channels). Currency: RUB. No actual employer data. Extensions: revenue = selling price × sold units; commission = revenue × commission rate; COGS, logistics and handling = units × their per-unit rates. Synthetic ad impressions, clicks, attributed orders, spend and revenue are illustrative; attributed orders are bounded by total sales. Contribution = revenue − commission − COGS − logistics − handling − ad spend. Returns, taxes, storage and fixed costs excluded. Stockout marks censoring; observed sales are not unconstrained demand. Attribution does not establish incremental effects.
+# Происхождение данных
+
+Полностью синтетические данные условного продавца кофе: 5 840 наблюдений дата × SKU × маркетплейс, 2025 год, 8 SKU, 2 условных канала. Валюта — ₽. Данные работодателя не использованы.
+
+Дополнения: выручка = цена × продажи; комиссия = выручка × ставка комиссии; себестоимость, логистика и обработка = количество × удельные расходы. Показы, клики, атрибутированные заказы, расходы и выручка рекламы синтетические; атрибутированные заказы не превышают продажи. Маржинальный доход = выручка − комиссия − себестоимость − логистика − обработка − реклама. Возвраты, налоги, хранение и постоянные затраты исключены. Stockout обозначает цензурирование, наблюдаемые продажи не равны спросу без ограничения запасами. Атрибуция не доказывает причинный эффект.
