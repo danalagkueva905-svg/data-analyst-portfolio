@@ -1,34 +1,35 @@
-# Pricing Experiments · Switchback & DiD
+# Ценовые эксперименты · Switchback и DiD
 
-Evaluate a simulated price intervention with a paired randomization test and a separate difference-in-differences example.
+Оценка эффекта изменения цены с помощью рандомизированного парного теста и отдельного примера Difference-in-Differences.
 
-[← Portfolio](../README.md) · [Open analysis notebook](notebooks/analysis.ipynb) · [Source code](src/) · [Results](reports/) · [Data](data/)
+[← Портфолио](../README.md) · [Ноутбук](notebooks/analysis.ipynb) · [Код](src/) · [Результаты](reports/) · [Данные](data/)
 
-> **Snapshot:** **448 matched pairs · p≈0.132**. The simulated positive contribution effect is inconclusive.
+> **448 пар наблюдений · p≈0,132**. Положительный эффект на модельный доход статистически не подтверждён.
 >
-> Independent case using synthetic data; not a deployed employer project or realized business result.
+> Самостоятельный портфельный кейс на синтетических данных, не проект работодателя и не фактически достигнутый коммерческий результат.
 
 ---
 
-## Business question
+## Задача
+Оценить условное повышение цены на 5% с помощью рандомизированного Switchback-теста, затем рассмотреть отдельный наблюдательный дизайн DiD.
 
-Evaluate a fictional +5% price treatment using randomized matched switchback periods, then demonstrate a separate observational DiD design.
+## Подход
+- 16 сегментов SKU × канал, четыре двухнедельных блока: сопоставляются одинаковые дни недели, в каждой паре случайно выбирается ровно один день с изменением цены. Предполагается отсутствие переноса эффекта и взаимного влияния.
+- Основная метрика — дневной маржинальный доход после комиссии, себестоимости, логистики, обработки и фиксированных рекламных расходов; вторичная — продажи в штуках.
+- Парный тест рандомизации при строгой нулевой гипотезе с 5 000 случайными сменами знака. Bootstrap средних по 16 сегментам для приближённого 95%-го интервала.
+- Отдельный синтетический пример DiD: две группы, шесть недель до и шесть после, оценка разности разностей и placebo на периоде до вмешательства.
 
-## Approach and results
+## Результаты
+448 сопоставленных пар, средний эффект на маржинальный доход +485 ₽ на сегмент-день, 95%-й кластерный bootstrap-интервал [−315; +1 263], p≈0,132. Продажи уменьшаются примерно на 15 шт. на сегмент-день. **Положительный эффект не доказан; массовое изменение цены не обосновано.** DiD: +728 условных единиц результата, placebo +1,86 — описательная оценка.
 
-- 16 SKU/channel segments, four two-week blocks; match identical weekday within each block and randomize exactly one treated day per pair. No carryover or interference is assumed.
-- Primary metric: daily contribution after commission, COGS, logistics, handling and fixed daily ad spend; secondary: units.
-- Paired randomization inference under sharp null with 5,000 sign-flip draws. Bootstrap 16 segment means for an approximate 95% interval.
-- Independent synthetic DiD demonstration: two groups, 6 pre / 6 post weeks, estimate difference-in-differences and a pre-period placebo.
+## Ограничения
+Не рассчитана мощность, предусмотрена одна основная метрика, нет поправок на множественные тесты, washout отсутствует, взаимное влияние не моделируется, всего 16 кластеров. Реальный Switchback требует учёта лага конверсии, запасов и замещения. DiD требует параллельных трендов, отсутствия эффекта ожидания и кластерной оценки неопределённости; placebo не доказывает предпосылки. Synthetic Control не реализован.
 
-**Results:** 448 matched pairs, mean contribution effect +485 RUB per segment-day, 95% cluster-bootstrap interval [−315, +1,263], randomization p≈0.132. Volume decreases by about 15 units per segment-day. **Do not claim a proven positive effect or roll out broadly.** DiD estimate +728 synthetic outcome units, placebo +1.86; descriptive only.
+![Распределение нулевой гипотезы](reports/figures/randomization.png)
 
-**Limitations:** no power calculation, no multiple-testing adjustments (one primary outcome), no washout, no interference, only 16 clusters. Real switchback windows must account for conversion lag, inventory and cross-product substitution. DiD needs parallel trends, no anticipatory effects and cluster-aware inference; placebo is not proof. Synthetic control is not implemented.
+![Разность разностей до и после вмешательства](reports/figures/did.png)
 
-![Paired randomization null distribution](reports/figures/randomization.png)
-![Pre- and post-intervention difference-in-differences](reports/figures/did.png)
-
-## Reproduce
+## Воспроизведение
 
 ```bash
 python -m venv .venv
@@ -40,9 +41,11 @@ python -m unittest discover -s tests -v
 jupyter lab
 ```
 
-Open [analysis notebook](notebooks/analysis.ipynb). The notebook runs the analytical pipeline and displays results. Source data and dictionary are in `data/`, outputs are in `reports/`; `src/` contains code and a deterministic data generator. All prices and metrics are illustrative.
+Откройте [ноутбук с анализом](notebooks/analysis.ipynb). Ноутбук запускает аналитический пайплайн и отображает результаты.
 
-## Output tables
+## Результаты в файлах
 
 - [switchback_effect.csv](reports/switchback_effect.csv)
+- [switchback_data.csv](reports/switchback_data.csv)
 - [did_estimate.csv](reports/did_estimate.csv)
+- [did_data.csv](reports/did_data.csv)
