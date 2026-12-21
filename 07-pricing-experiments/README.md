@@ -1,6 +1,14 @@
-# Pricing experiments: switchback & DiD
+# Pricing Experiments · Switchback & DiD
 
-**Independent portfolio case — synthetic coffee marketplace data. Not an employer project.**
+Evaluate a simulated price intervention with a paired randomization test and a separate difference-in-differences example.
+
+[← Portfolio](../README.md) · [Open analysis notebook](notebooks/analysis.ipynb) · [Source code](src/) · [Results](reports/) · [Data](data/)
+
+> **Snapshot:** **448 matched pairs · p≈0.132**. The simulated positive contribution effect is inconclusive.
+>
+> Independent case using synthetic data; not a deployed employer project or realized business result.
+
+---
 
 ## Business question
 
@@ -17,8 +25,8 @@ Evaluate a fictional +5% price treatment using randomized matched switchback per
 
 **Limitations:** no power calculation, no multiple-testing adjustments (one primary outcome), no washout, no interference, only 16 clusters. Real switchback windows must account for conversion lag, inventory and cross-product substitution. DiD needs parallel trends, no anticipatory effects and cluster-aware inference; placebo is not proof. Synthetic control is not implemented.
 
-![randomization.png](reports/figures/randomization.png)
-![did.png](reports/figures/did.png)
+![Paired randomization null distribution](reports/figures/randomization.png)
+![Pre- and post-intervention difference-in-differences](reports/figures/did.png)
 
 ## Reproduce
 
@@ -32,7 +40,7 @@ python -m unittest discover -s tests -v
 jupyter lab
 ```
 
-Open [analysis notebook](notebooks/analysis.ipynb). The notebook runs the analytical pipeline and displays results. Source data and dictionary are in `data/`, outputs are in `reports/`; `src/` contains code and a deterministic data generator. All prices/metrics are illustrative.
+Open [analysis notebook](notebooks/analysis.ipynb). The notebook runs the analytical pipeline and displays results. Source data and dictionary are in `data/`, outputs are in `reports/`; `src/` contains code and a deterministic data generator. All prices and metrics are illustrative.
 
 ## Output tables
 
