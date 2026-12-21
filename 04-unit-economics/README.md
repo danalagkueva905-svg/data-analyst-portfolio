@@ -1,34 +1,36 @@
-# Marketplace Unit Economics
+# Юнит-экономика маркетплейсов
 
-Translate SKU-level revenue and costs into contribution margin, price floors and fee-sensitivity scenarios.
+Расчёт маржинальности, порогов цен и чувствительности к изменению комиссии.
 
-[← Portfolio](../README.md) · [Open analysis notebook](notebooks/analysis.ipynb) · [Source code](src/) · [Results](reports/) · [Data](data/)
+[← Портфолио](../README.md) · [Ноутбук](notebooks/analysis.ipynb) · [Код](src/) · [Результаты](reports/) · [Данные](data/)
 
-> **Snapshot:** **26.98% overall contribution margin**; two of sixteen SKU/channel segments below the 20% target.
+> **26,98% маржинального дохода** от выручки; два из 16 сегментов ниже целевых 20%.
 >
-> Independent case using synthetic data; not a deployed employer project or realized business result.
+> Самостоятельный портфельный кейс на синтетических данных, не проект работодателя и не фактически достигнутый коммерческий результат.
 
 ---
 
-## Business question
+## Задача
+Сверить P&L по SKU, рассчитать взвешенную маржинальность, цену безубыточности и цену для целевой маржинальности 20%.
 
-Reconcile SKU-level P&L, compute weighted contribution rates, break-even price and price required for a target 20% contribution margin.
+## Подход
+- Денежные показатели и объём суммируются до расчёта относительных метрик.
+- Маржинальный доход = выручка − комиссия − себестоимость − логистика − обработка − рекламные расходы.
+- Цена безубыточности = удельные переменные затраты / (1 − ставка комиссии).
+- Целевая цена = удельные переменные затраты / (1 − ставка комиссии − целевая маржинальность).
+- Стресс-сценарий: комиссия +5 п. п., фиксированные объём и удельные затраты.
 
-## Approach and results
+## Результаты
+Синтетическая выручка — 896,4 млн ₽, маржинальный доход — 241,8 млн ₽, маржинальность — 26,98%. Два сегмента SKU × канал ниже 20%.
 
-- Aggregate money and units before calculating ratios.
-- Contribution = revenue − commission − product cost − logistics − handling − advertising spend.
-- Break-even p = unit variable cost / (1 − commission rate); target p = unit variable cost / (1 − commission rate − target contribution margin).
-- Stress commission +5 percentage points; keep volume and per-unit variable cost fixed.
+## Ограничения
+Не учитываются налоги, возвраты, хранение и постоянные расходы. Исторические средневзвешенные рекламные затраты на единицу фиксированы; изменение цены может влиять на объём, комиссии и рекламу. Пороги цен являются учётными сценариями, а не причинно обоснованными оптимальными ценами.
 
-**Results:** fictional revenue RUB 896.4m, contribution RUB 241.8m, 26.98% contribution margin; two SKU/channel segments are below the 20% target.
+![Декомпозиция выручки до маржинального дохода](reports/figures/waterfall.png)
 
-**Limitations:** no taxes, returns, storage or fixed overheads. Historical weighted ad cost per unit is held constant; price changes may change volume, fee and ad intensity. Price thresholds are accounting scenarios, not causal optimal prices.
+![Маржинальность по SKU и маркетплейсу](reports/figures/margin.png)
 
-![Revenue-to-contribution bridge](reports/figures/waterfall.png)
-![Contribution margin by SKU and marketplace](reports/figures/margin.png)
-
-## Reproduce
+## Воспроизведение
 
 ```bash
 python -m venv .venv
@@ -40,10 +42,11 @@ python -m unittest discover -s tests -v
 jupyter lab
 ```
 
-Open [analysis notebook](notebooks/analysis.ipynb). The notebook runs the analytical pipeline and displays results. Source data and dictionary are in `data/`, outputs are in `reports/`; `src/` contains code and a deterministic data generator. All prices and metrics are illustrative.
+Откройте [ноутбук с анализом](notebooks/analysis.ipynb). Ноутбук запускает аналитический пайплайн и отображает результаты.
 
-## Output tables
+## Результаты в файлах
 
 - [sku_pnl.csv](reports/sku_pnl.csv)
+- [monthly_pnl.csv](reports/monthly_pnl.csv)
 - [price_thresholds.csv](reports/price_thresholds.csv)
 - [fee_stress.csv](reports/fee_stress.csv)
