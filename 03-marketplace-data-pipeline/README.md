@@ -1,6 +1,14 @@
-# Marketplace data pipeline
+# Marketplace Data Pipeline
 
-**Independent portfolio case — synthetic coffee marketplace data. Not an employer project.**
+Ingest paginated sales records, validate and normalize facts, and reconcile a daily SQL mart.
+
+[← Portfolio](../README.md) · [Open analysis notebook](notebooks/analysis.ipynb) · [Source code](src/) · [Results](reports/) · [Data](data/)
+
+> **Snapshot:** **5,840 fact records · 730 mart records** · verified idempotent reload. PostgreSQL and Airflow are deployment examples.
+>
+> Independent case using synthetic data; not a deployed employer project or realized business result.
+
+---
 
 ## Business question
 
@@ -20,8 +28,6 @@ Build a reproducible paginated API ingestion with typed facts, idempotent upsert
 
 For PostgreSQL: install `psycopg[binary]`, set `MARKETPLACE_POSTGRES_DSN` to a test database, and call `run_postgres()` from src/pipeline.py. Use a disposable database (mart is rebuilt); schema creation requires privileges. For Airflow, install a compatible Airflow 2.x release in a separate environment, include src + data and DAG in its deployment, and set the DSN as an environment secret. The DAG is a single atomic ETL task, not a distributed production orchestration.
 
-
-
 ## Reproduce
 
 ```bash
@@ -34,7 +40,7 @@ python -m unittest discover -s tests -v
 jupyter lab
 ```
 
-Open [analysis notebook](notebooks/analysis.ipynb). The notebook runs the analytical pipeline and displays results. Source data and dictionary are in `data/`, outputs are in `reports/`; `src/` contains code and a deterministic data generator. All prices/metrics are illustrative.
+Open [analysis notebook](notebooks/analysis.ipynb). The notebook runs the analytical pipeline and displays results. Source data and dictionary are in `data/`, outputs are in `reports/`; `src/` contains code and a deterministic data generator. All prices and metrics are illustrative.
 
 ## Output tables
 
