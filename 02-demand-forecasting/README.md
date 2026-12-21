@@ -1,35 +1,36 @@
-# Demand Forecasting & Inventory
+# Прогнозирование спроса и управление запасами
 
-Forecast seven-day demand with time-aware validation and convert the result into a replenishment plan.
+Прогноз спроса на семь дней и расчёт потребности в поставках с учётом остатков.
 
-[← Portfolio](../README.md) · [Open analysis notebook](notebooks/analysis.ipynb) · [Source code](src/) · [Results](reports/) · [Data](data/)
+[← Портфолио](../README.md) · [Ноутбук](notebooks/analysis.ipynb) · [Код](src/) · [Результаты](reports/) · [Данные](data/)
 
-> **Snapshot:** **9.50% holdout WAPE** for boosting vs 11.96% for the baseline; calibration determines the replenishment method.
+> **WAPE 9,50%** у бустинга против 11,96% у базовой модели на тесте. Метод для поставок выбран по калибровочному периоду.
 >
-> Independent case using synthetic data; not a deployed employer project or realized business result.
+> Самостоятельный портфельный кейс на синтетических данных, не проект работодателя и не фактически достигнутый коммерческий результат.
 
 ---
 
-## Business question
+## Задача
+Спрогнозировать спрос без ограничения запасами на семь дней по SKU × маркетплейс и рассчитать потребность в поставках кратно упаковке.
 
-Forecast the next seven days of unconstrained demand at SKU × marketplace level and compute a pack-rounded replenishment recommendation.
+## Подход
+- Признаки доступны на дату прогноза: исторические продажи, промо, относительная цена и календарь.
+- Продажи в дни дефицита заменяются в лаговых признаках медианой предыдущих наблюдений. Целевые окна с дефицитом исключаются из обучения и оценки.
+- Сравниваются градиентный бустинг и базовый прогноз по последним семи дням. Обучение до сентября, калибровка до октября, тест с октября.
+- По калибровке выбирается метод, определяется односторонний 90-й процентиль ошибки для страхового буфера. Тест не используется для выбора.
+- Потребность = прогноз + буфер − остаток − подтверждённые поставки, минимум ноль, округление вверх до упаковки из 12 шт.
 
-## Approach and results
+## Результаты
+WAPE бустинга — 9,50%, базовой модели — 11,96% на отложенном периоде. По калибровочному периоду для поставок выбрана базовая модель: итоговая потребность в синтетическом снимке — **4 668 шт.** Более низкая ошибка на тесте не меняет заранее выбранный метод.
 
-- Features use only data available at the issue date: trailing sales, promotion, price ratio, calendar cycle.
-- Stockout sales are replaced in lag features with a backward-looking median; all training/evaluation targets containing any censored day are excluded.
-- Gradient boosting vs last-seven-days seasonal-naive proxy; train targets end before September, calibration before October, holdout from October.
-- Calibration chooses the method and estimates a pooled one-sided 90th-percentile error buffer; no selection on holdout.
-- Latest forecast + buffer − on-hand − confirmed inbound; clip to zero and round up to packs of 12.
+## Ограничения
+Общий буфер не гарантирует уровень сервиса; перекрывающиеся окна прогноза зависимы. Исключение дефицита может смещать выборку. Предполагается поступление подтверждённых поставок за семь дней, без вариативности сроков и ограничений мощностей. Снимок остатков синтетический. Используется HistGradientBoostingRegressor из Scikit-learn, не LightGBM.
 
-**Results:** holdout WAPE 9.50% (boosting), 11.96% (last 7 days). The calibration-selected baseline is used for replenishment, requiring 4,668 units in this fictional snapshot. Lower holdout error does not override the prior model choice.
+![Прогноз спроса на отложенном периоде](reports/figures/forecast.png)
 
-**Limitations:** pooled calibration is not a service-level guarantee; overlapping forecast windows make errors dependent; stockout exclusion may bias samples. Inbound assumed available within seven days, no lead-time variance or capacity constraint. Synthetic snapshot is separate from historical available-to-sell. No LightGBM dependency: scikit-learn histogram boosting is used.
+![Расчёт потребности в поставках](reports/figures/replenishment.png)
 
-![Seven-day holdout forecast](reports/figures/forecast.png)
-![Recommended replenishment by SKU and marketplace](reports/figures/replenishment.png)
-
-## Reproduce
+## Воспроизведение
 
 ```bash
 python -m venv .venv
@@ -41,9 +42,10 @@ python -m unittest discover -s tests -v
 jupyter lab
 ```
 
-Open [analysis notebook](notebooks/analysis.ipynb). The notebook runs the analytical pipeline and displays results. Source data and dictionary are in `data/`, outputs are in `reports/`; `src/` contains code and a deterministic data generator. All prices and metrics are illustrative.
+Откройте [ноутбук с анализом](notebooks/analysis.ipynb). Ноутбук запускает аналитический пайплайн и отображает результаты.
 
-## Output tables
+## Результаты в файлах
 
 - [metrics.csv](reports/metrics.csv)
+- [holdout.csv](reports/holdout.csv)
 - [replenishment.csv](reports/replenishment.csv)
