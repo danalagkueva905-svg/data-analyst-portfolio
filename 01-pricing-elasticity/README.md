@@ -1,56 +1,41 @@
-# Pricing & Demand Elasticity
+# Ценообразование и эластичность спроса
 
-Model price sensitivity and compare constrained pricing scenarios by expected contribution.
+Оценка чувствительности спроса к цене и подбор сценариев, максимизирующих маржинальный доход при заданных ограничениях.
 
-[← Portfolio](../README.md) · [Open analysis notebook](notebooks/pricing_analysis.ipynb) · [Source code](src/) · [Results](reports/) · [Data](data/)
+[← Портфолио](../README.md) · [Ноутбук](notebooks/pricing_analysis.ipynb) · [Код](src/) · [Результаты](reports/) · [Данные](data/)
 
-> **Snapshot:** **6.92% WAPE** vs 16.52% for the price-free baseline.
+> **WAPE 6,92%** против 16,52% у модели без учёта цены.
 >
-> Independent case using synthetic data; not a deployed employer project or realized business result.
+> Самостоятельный портфельный кейс на синтетических данных, не проект работодателя и не фактически достигнутый коммерческий результат.
 
 ---
 
-## Business question
+## Задача
+Как изменяется спрос при изменении цены и какая цена максимизирует ожидаемый маржинальный доход после переменных расходов? Рост выручки и объёма продаж не гарантирует роста доходности.
 
-How much could product demand change after a price adjustment, and which price
-maximizes expected contribution after marketplace fees and unit-variable costs?
-Revenue alone can be misleading: lowering price may grow sales while destroying
-contribution, and raising price may do the reverse.
+## Результаты
 
-## Results
-
-| Metric | Result |
+| Метрика | Значение |
 |---|---:|
-| Daily SKU × marketplace observations | 5,840 |
-| Products / marketplaces | 8 / 2 |
-| Stockout-censored observations | 269 |
-| Estimated elasticity models | 16 |
-| Chronological holdout WAPE | 6.92% |
-| Comparable baseline without price WAPE | 16.52% |
+| Дневные наблюдения SKU × маркетплейс | 5 840 |
+| SKU / маркетплейсы | 8 / 2 |
+| Наблюдения с дефицитом товара | 269 |
+| Модели эластичности | 16 |
+| WAPE на отложенном периоде | 6,92% |
+| WAPE сопоставимой модели без цены | 16,52% |
 
-These are measurements **on the synthetic dataset only**, not commercial
-improvements realized in production.
+![Оценки ценовой эластичности и интервалы](reports/figures/elasticity.png)
 
-![Elasticity estimates and intervals](reports/figures/elasticity.png)
+## Методология
+1. Генерация 365 дней продаж с изменением цен, промоакциями, конкуренцией, рекламой, сезонностью и ограничениями запасов.
+2. Проверка гранулярности и исключение дней, когда продажи ограничены запасом.
+3. Отдельная лог-линейная регрессия по каждому SKU и маркетплейсу: обучение январь–сентябрь, тест октябрь–декабрь без переобучения.
+4. Сравнение с той же регрессией без признака цены.
+5. 90%-е процентильные интервалы с недельным блочным bootstrap (200 повторов на сегмент).
+6. Поправка Duan smearing при обратном лог-преобразовании; оценка WAPE и MAE в единицах товара.
+7. Перебор сценариев с фиксированными прочими признаками, внутри диапазона обучающих цен и ±10% от текущей цены.
 
-### Methodology
-
-1. Simulate 365 days of sales, variable prices, promotion, competition, ad
-   intensity, seasonality, and inventory censoring.
-2. Audit grain and remove stockout-censored days for the demand fit.
-3. Train separate log-linear regressions for each SKU and marketplace on
-   January–September; evaluate October–December without refitting.
-4. Compare with the same regression excluding the selling-price feature.
-5. Estimate 90% percentile intervals by resampling calendar weeks (200
-   replicates per segment). Small samples and synthetic assumptions limit them.
-6. Apply Duan-style empirical smearing correction when exponentiating log
-   predictions; evaluate WAPE and MAE in units.
-7. Simulate price alternatives with covariates held fixed, restricted to observed
-   training price support and ±10% of the reference scenario's current price.
-   Select the price with maximum modeled daily contribution, including the
-   current price as an option.
-
-The fitted model is:
+Модель:
 
 ```text
 log(Q) = intercept + beta * log(price/reference_price)
@@ -59,8 +44,7 @@ log(Q) = intercept + beta * log(price/reference_price)
          + annual sin/cos + trend + error
 ```
 
-Beta is own-price elasticity conditional on the other features. An elasticity of
--2 means approximately 2% lower demand for a 1% higher price, locally.
+Коэффициент beta — условная собственная ценовая эластичность. При beta = −2 увеличение цены на 1% локально связано со снижением спроса примерно на 2% при прочих равных.
 
 ```text
 contribution = predicted_units *
@@ -68,36 +52,34 @@ contribution = predicted_units *
                 - unit_cogs - logistics_per_unit - handling_per_unit)
 ```
 
-Advertising intensity is held fixed; ad spend, taxes, storage, returns and fixed
-overheads are not modeled. Contribution is not net profit. A real rollout would
-include these costs, competitor response, stock feasibility, and guardrails.
+Интенсивность рекламы фиксирована; рекламные расходы, налоги, хранение, возвраты и постоянные расходы не включены. Маржинальный доход не является чистой прибылью.
 
-![Chronological holdout comparison](reports/figures/holdout.png)
+![Сравнение на отложенном периоде](reports/figures/holdout.png)
 
-### Example decision (CF-001, Marketplace A)
+## Пример решения: CF-001, Marketplace A
 
-| Measure | Current | Modeled scenario |
+| Показатель | Текущая цена | Модельный сценарий |
 |---|---:|---:|
-| Price, RUB | 447.00 | 491.70 |
-| Expected daily units | 222.3 | 201.5 |
-| Expected daily contribution, RUB | 25,140 | 30,086 |
+| Цена, ₽ | 447,00 | 491,70 |
+| Ожидаемые продажи в день, шт. | 222,3 | 201,5 |
+| Ожидаемый маржинальный доход в день, ₽ | 25 140 | 30 086 |
 
-Estimated contribution difference: +4,947 RUB/day in this **illustrative**
-scenario. Price is constrained by the +10% guardrail; the result is not proof of
-the global optimum and not a promise of realized lift. The example is the
-largest absolute modeled improvement among the 16 contexts, not an average.
-The full list is in [price_scenarios.csv](reports/price_scenarios.csv).
+Разница — около +4 947 ₽ в день в иллюстративном сценарии. Цена достигает границы +10%. Это наибольшее абсолютное модельное улучшение среди 16 контекстов, не среднее значение и не гарантия фактического результата.
 
-![Contribution curve](reports/figures/price_optimization.png)
+![Кривая маржинального дохода](reports/figures/price_optimization.png)
 
-### Reproduce
+## Ограничения
+- Регрессия отражает условную связь, а не доказанный причинный эффект: реальные цены могут быть эндогенными. Требуется контролируемый ценовой эксперимент.
+- Исключение дней дефицита может смещать оценки; для реальных данных необходим учёт потерянных продаж.
+- Синтетический генератор согласуется с моделью, поэтому точность оптимистична. Один год истории и единственный временной holdout ограничивают выводы.
+- Bootstrap характеризует неопределённость коэффициентов, а не будущей прибыли.
+- Не моделируются реакции конкурентов, каннибализация SKU и ограничения запасов. Реальное изменение цен требует проверки и дополнительных ограничений.
 
-Tested with Python 3, pandas 2.2.3, NumPy 2.3.5, scikit-learn 1.8.0 and
-Matplotlib 3.10.8.
+## Воспроизведение
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+source .venv/bin/activate
 pip install -r requirements.txt
 python src/generate_data.py
 python src/run_analysis.py
@@ -105,34 +87,10 @@ python -m unittest discover -s tests -v
 jupyter lab
 ```
 
-Open [the analysis notebook](notebooks/pricing_analysis.ipynb).
-The notebook uses the included reproducible report outputs and reproduces one
-model directly; rerun the command-line pipeline to regenerate every model,
-metric and figure. No credentials or network access are needed after installing
-dependencies.
+Откройте [ноутбук с анализом](notebooks/pricing_analysis.ipynb). Ноутбук загружает готовые отчёты и непосредственно воспроизводит одну модель. Все модели и графики пересчитываются командой выше.
 
-## Repository
+## Результаты в файлах
 
-- `data/`: synthetic daily sales and dictionary
-- `src/`: generator, modeling functions, reporting pipeline
-- `notebooks/`: walkthrough with rendered outputs
-- `reports/`: model metrics, out-of-time predictions, scenario tables, figures
-- `tests/`: reproducibility and economic guardrail checks
-
-## Limitations and next steps
-
-- Real marketplace prices may be endogenous (demand signals, promotions,
-  algorithmic discounts); conditional regression alone does not identify a
-  causal effect. Randomized pricing or a defensible quasi-experiment is needed.
-- Dropping censored days can bias results if stockouts are demand-driven.
-  Production models should estimate lost sales or explicitly model censoring.
-- Synthetic data were deliberately generated from a compatible process, so the
-  measured model quality is optimistic. Real data may contain many zero sales;
-  use a count model or appropriate nonlinear alternatives.
-- Split is a single chronological holdout, not rolling cross-validation. Annual
-  seasonality has only one year of history and could be unstable.
-- Point estimates select prices; bootstrap intervals quantify sensitivity of
-  coefficients, not uncertainty in realized profit. Do not automate price
-  changes without robust uncertainty checks and controlled testing.
-- No cross-SKU cannibalization, competitor reaction, or inventory constraints in
-  the hypothetical pricing decision. Markets and cost assumptions are fictional.
+- [model_metrics.csv](reports/model_metrics.csv)
+- [holdout_predictions.csv](reports/holdout_predictions.csv)
+- [price_scenarios.csv](reports/price_scenarios.csv)

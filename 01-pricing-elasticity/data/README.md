@@ -1,31 +1,24 @@
-# Data dictionary
+# Словарь данных
 
-All records are synthetic and generated with seed 42. No real marketplace,
-employer, customer, credential, or transaction data is present.
+Все записи синтетические (seed 42), без данных реальных работодателей, клиентов, операций и ключей. Гранулярность — дата × SKU × маркетплейс; 8 SKU, 2 условных канала, 365 дней 2025 года (5 840 записей). Валюта — рубли, количество — штуки.
 
-Grain: one date × SKU × marketplace; 8 SKUs, 2 fictional marketplaces,
-365 days from January to December 2025 (5,840 records).
-Currency: RUB, quantities: items.
-
-| Column | Meaning |
+| Поле | Значение |
 |---|---|
-| date | Calendar date |
-| sku | Fictional product ID |
-| marketplace | Fictional sales channel |
-| category / weight_g | Coffee form and package weight |
-| reference_price | Fixed SKU reference price (RUB) |
-| price | Realized per-unit selling price (RUB) |
-| competitor_price | Synthetic competitor price (RUB) |
-| promo | Promotion flag |
-| ad_index | Positive relative advertising intensity, not spend |
-| available_units | Available units for the day |
-| units_sold | Observed sales, capped by inventory |
-| stockout | 1 if supply cap was reached; demand is censored |
-| unit_cogs | Cost of goods per unit |
-| commission_rate | Fraction of selling price |
-| logistics_per_unit | Delivery cost per item |
-| handling_per_unit | Other variable cost per item |
+| date | Дата |
+| sku | Идентификатор условного товара |
+| marketplace | Канал продаж |
+| category / weight_g | Вид кофе и вес упаковки |
+| reference_price | Базовая цена SKU, ₽ |
+| price | Фактическая модельная цена единицы, ₽ |
+| competitor_price | Синтетическая цена конкурента, ₽ |
+| promo | Признак промо |
+| ad_index | Относительная интенсивность рекламы, не расходы |
+| available_units | Доступный запас на день |
+| units_sold | Продажи, ограниченные запасом |
+| stockout | 1 — запас исчерпан, спрос цензурирован |
+| unit_cogs | Себестоимость единицы |
+| commission_rate | Доля комиссии от цены |
+| logistics_per_unit | Логистика за единицу |
+| handling_per_unit | Прочие переменные расходы за единицу |
 
-The simulation deliberately includes independent price variation, seasonality,
-competition, advertising, promotions, product heterogeneity, and inventory caps.
-It is a controlled teaching environment, not a claim about real coffee demand.
+Генератор моделирует независимые изменения цены, сезонность, конкуренцию, рекламу, промо, различия между товарами и ограниченные запасы. Это симуляция, а не реальный спрос на кофе.
