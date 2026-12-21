@@ -1,34 +1,34 @@
-# Marketplace Data Pipeline
+# ETL-пайплайн аналитики маркетплейсов
 
-Ingest paginated sales records, validate and normalize facts, and reconcile a daily SQL mart.
+Автоматизированная загрузка данных из тестового API, контроль качества и создание аналитической витрины.
 
-[← Portfolio](../README.md) · [Open analysis notebook](notebooks/analysis.ipynb) · [Source code](src/) · [Results](reports/) · [Data](data/)
+[← Портфолио](../README.md) · [Ноутбук](notebooks/analysis.ipynb) · [Код](src/) · [Результаты](reports/) · [Данные](data/)
 
-> **Snapshot:** **5,840 fact records · 730 mart records** · verified idempotent reload. PostgreSQL and Airflow are deployment examples.
+> **5 840 записей фактов · 730 записей витрины**. Повторная загрузка проверена на идемпотентность. PostgreSQL и Airflow — примеры развёртывания.
 >
-> Independent case using synthetic data; not a deployed employer project or realized business result.
+> Самостоятельный портфельный кейс на синтетических данных, не проект работодателя и не фактически достигнутый коммерческий результат.
 
 ---
 
-## Business question
+## Задача
+Построить воспроизводимый ETL: постраничное получение данных через API, типизированный слой фактов, идемпотентная загрузка, дневная витрина и сверка.
 
-Build a reproducible paginated API ingestion with typed facts, idempotent upserts, daily mart and reconciliation.
+## Подход
+- Локальный тестовый HTTP API отдаёт страницы синтетических продаж.
+- Контролируются курсоры пагинации, повторные запросы, уникальность ключа, неотрицательные показатели и финансовая сверка.
+- Сырые JSON сохраняются в raw; нормализованные факты загружаются через upsert. Агрегированная витрина обновляется в транзакции.
+- Повторный запуск сравнивается с первоначальной загрузкой. Сохраняются аудит и SQL-запросы.
+- Вариант PostgreSQL использует схемы raw/core/mart и параметризованный SQL через psycopg. DAG Airflow 2.x запускает этот вариант ежедневно.
 
-## Approach and results
+## Результаты
+5 840 записей источника и core, 730 записей дневной витрины, выручка 896 444 518 ₽, маржинальный доход 241 820 251,20 ₽. Повторная загрузка дала идентичный аудит.
 
-- A local HTTP mock API serves pages of synthetic sales records.
-- Extract validates cursor progress and retries transient failures; validate unique source key, nonnegative measures and financial reconciliation.
-- Land raw JSON, upsert normalized facts, rebuild the aggregate mart inside a transaction.
-- Re-run same batch and verify identical results; export load audit and SQL queries.
-- PostgreSQL implementation uses raw/core/mart schemas and parameterized psycopg SQL. Airflow 2.x DAG calls the PostgreSQL route on a daily schedule.
+## Ограничения и развёртывание
+Маршрут локальный HTTP + SQLite выполнен и проверен. PostgreSQL и Airflow — примеры развёртывания, их интеграция в этой среде не запускалась. Полный пересчёт витрины выбран для небольшого демо; промышленная версия требует инкрементальной обработки, метаданных запусков, учёта удалений, управления секретами и интеграционных тестов. API не подключён к Wildberries или Ozon.
 
-**Results:** 5,840 source/core rows, 730 daily marketplace mart rows, RUB 896,444,518 revenue, RUB 241,820,251.20 contribution; repeat load yields identical audit.
+**PostgreSQL:** установить `psycopg[binary]`, задать `MARKETPLACE_POSTGRES_DSN` для тестовой БД и вызвать `run_postgres()` из `src/pipeline.py`. Использовать отдельную тестовую БД: витрина пересоздаётся, для схем нужны права. **Airflow:** установить совместимую версию 2.x в отдельном окружении, развернуть src, data и DAG, передать DSN через переменную окружения. DAG содержит одну атомарную ETL-задачу, а не распределённый промышленный процесс.
 
-**Verification scope:** local HTTP + SQLite route actually executed and tested. PostgreSQL and Airflow integration are provided as deployment examples, but are not executed in the current environment. Full refresh of mart is deliberate for the small demo; incremental partitioning, run metadata, source deletions, secrets management and container integration would be required in production. HTTP mock is not a real Wildberries/Ozon integration.
-
-For PostgreSQL: install `psycopg[binary]`, set `MARKETPLACE_POSTGRES_DSN` to a test database, and call `run_postgres()` from src/pipeline.py. Use a disposable database (mart is rebuilt); schema creation requires privileges. For Airflow, install a compatible Airflow 2.x release in a separate environment, include src + data and DAG in its deployment, and set the DSN as an environment secret. The DAG is a single atomic ETL task, not a distributed production orchestration.
-
-## Reproduce
+## Воспроизведение
 
 ```bash
 python -m venv .venv
@@ -40,8 +40,9 @@ python -m unittest discover -s tests -v
 jupyter lab
 ```
 
-Open [analysis notebook](notebooks/analysis.ipynb). The notebook runs the analytical pipeline and displays results. Source data and dictionary are in `data/`, outputs are in `reports/`; `src/` contains code and a deterministic data generator. All prices and metrics are illustrative.
+Откройте [ноутбук с анализом](notebooks/analysis.ipynb). Ноутбук запускает аналитический пайплайн и отображает результаты.
 
-## Output tables
+## Результаты в файлах
 
 - [mart_daily_sales.csv](reports/mart_daily_sales.csv)
+- [load_audit.json](reports/load_audit.json)
