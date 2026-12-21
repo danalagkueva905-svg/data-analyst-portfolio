@@ -1,7 +1,14 @@
-# Marketplace pricing & price elasticity
+# Pricing & Demand Elasticity
 
-A reproducible commercial analytics case for a fictional coffee retailer.
-**Portfolio simulation — synthetic data, not a deployed employer project.**
+Model price sensitivity and compare constrained pricing scenarios by expected contribution.
+
+[← Portfolio](../README.md) · [Open analysis notebook](notebooks/pricing_analysis.ipynb) · [Source code](src/) · [Results](reports/) · [Data](data/)
+
+> **Snapshot:** **6.92% WAPE** vs 16.52% for the price-free baseline.
+>
+> Independent case using synthetic data; not a deployed employer project or realized business result.
+
+---
 
 ## Business question
 
@@ -111,7 +118,6 @@ dependencies.
 - `notebooks/`: walkthrough with rendered outputs
 - `reports/`: model metrics, out-of-time predictions, scenario tables, figures
 - `tests/`: reproducibility and economic guardrail checks
-- `INTERVIEW_RU.md`: Russian-language study guide
 
 ## Limitations and next steps
 
