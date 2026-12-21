@@ -1,47 +1,47 @@
-# Dana Lagkueva — Data Analyst
+# Дана Лагкуева — аналитик данных
 
-**E-commerce & commercial analytics** · Saint Petersburg
+**E-commerce и коммерческая аналитика** · Санкт-Петербург
 
-Professional analytics experience in banking and e-commerce, with a focus on commercial performance, pricing, forecasting, financial analytics and data automation. Degree in Applied Mathematics and Informatics.
+Опыт аналитической работы в банковском секторе и электронной коммерции. Основные направления — коммерческая эффективность, ассортимент, ценообразование, прогнозирование и автоматизация аналитических процессов. Высшее образование по направлению «Прикладная математика и информатика».
 
 `Python` · `SQL` · `Pandas` · `Scikit-learn` · `PostgreSQL` · `Power BI` · `DataLens`
 
-## Featured work
+## Избранные проекты
 
-| Pricing & demand | Forecasting & inventory |
+| Ценообразование и спрос | Прогнозирование и управление запасами |
 | :--- | :--- |
-| [![Price elasticity estimates](01-pricing-elasticity/reports/figures/elasticity.png)](01-pricing-elasticity/) | [![Seven-day demand forecast](02-demand-forecasting/reports/figures/forecast.png)](02-demand-forecasting/) |
-| **6.92% WAPE** on a chronological holdout | **9.50% WAPE** for gradient boosting on holdout |
-| [Case study →](01-pricing-elasticity/) · [Notebook](01-pricing-elasticity/notebooks/pricing_analysis.ipynb) | [Case study →](02-demand-forecasting/) · [Notebook](02-demand-forecasting/notebooks/analysis.ipynb) |
+| [![Оценки ценовой эластичности](01-pricing-elasticity/reports/figures/elasticity.png)](01-pricing-elasticity/) | [![Семидневный прогноз спроса](02-demand-forecasting/reports/figures/forecast.png)](02-demand-forecasting/) |
+| **WAPE 6,92%** на отложенном периоде | **WAPE 9,50%** у градиентного бустинга на тесте |
+| [Описание проекта](01-pricing-elasticity/) · [Ноутбук](01-pricing-elasticity/notebooks/pricing_analysis.ipynb) | [Описание проекта](02-demand-forecasting/) · [Ноутбук](02-demand-forecasting/notebooks/analysis.ipynb) |
 
-## Portfolio
+## Портфолио
 
-Seven independent analytical cases share a fictional coffee marketplace dataset. Each has a business question, reproducible Python/SQL workflow, documented assumptions, results and an executed notebook.
+Семь самостоятельных аналитических кейсов на общей синтетической модели данных условной компании, продающей кофе на маркетплейсах. В каждом — бизнес-задача, воспроизводимый код, методология, результаты и ноутбук с выполненными расчётами.
 
-| Project | Business question | Explore |
+| Проект | Бизнес-задача | Анализ |
 | :--- | :--- | :--- |
-| [01 · Pricing & elasticity](01-pricing-elasticity/) | How should price change when demand responds? | [Notebook](01-pricing-elasticity/notebooks/pricing_analysis.ipynb) |
-| [02 · Demand forecasting](02-demand-forecasting/) | How much stock should be replenished? | [Notebook](02-demand-forecasting/notebooks/analysis.ipynb) |
-| [03 · Data pipeline](03-marketplace-data-pipeline/) | How can marketplace data be collected and reconciled? | [Notebook](03-marketplace-data-pipeline/notebooks/analysis.ipynb) |
-| [04 · Unit economics](04-unit-economics/) | What price protects contribution margin? | [Notebook](04-unit-economics/notebooks/analysis.ipynb) |
-| [05 · Assortment analysis](05-assortment-optimization/) | Which SKUs need attention and availability protection? | [Notebook](05-assortment-optimization/notebooks/analysis.ipynb) |
-| [06 · Advertising analytics](06-advertising-analytics/) | Where do attributed ad costs exceed contribution thresholds? | [Notebook](06-advertising-analytics/notebooks/analysis.ipynb) |
-| [07 · Pricing experiments](07-pricing-experiments/) | Does a price intervention increase contribution? | [Notebook](07-pricing-experiments/notebooks/analysis.ipynb) |
+| [01 · Ценообразование](01-pricing-elasticity/) | Как изменение цены влияет на спрос и доходность? | [Ноутбук](01-pricing-elasticity/notebooks/pricing_analysis.ipynb) |
+| [02 · Прогнозирование спроса](02-demand-forecasting/) | Как рассчитать потребность в поставках? | [Ноутбук](02-demand-forecasting/notebooks/analysis.ipynb) |
+| [03 · ETL-пайплайн](03-marketplace-data-pipeline/) | Как автоматизировать загрузку и сверку данных? | [Ноутбук](03-marketplace-data-pipeline/notebooks/analysis.ipynb) |
+| [04 · Юнит-экономика](04-unit-economics/) | Какая цена обеспечивает целевую маржинальность? | [Ноутбук](04-unit-economics/notebooks/analysis.ipynb) |
+| [05 · Ассортимент](05-assortment-optimization/) | Какие SKU требуют внимания и контроля доступности? | [Ноутбук](05-assortment-optimization/notebooks/analysis.ipynb) |
+| [06 · Рекламная аналитика](06-advertising-analytics/) | Где рекламные расходы превышают порог окупаемости? | [Ноутбук](06-advertising-analytics/notebooks/analysis.ipynb) |
+| [07 · Ценовые эксперименты](07-pricing-experiments/) | Увеличивает ли изменение цены маржинальный доход? | [Ноутбук](07-pricing-experiments/notebooks/analysis.ipynb) |
 
-| Commercial performance | Advertising efficiency |
+| Коммерческая эффективность | Рекламная эффективность |
 | :--- | :--- |
-| [![Contribution bridge](04-unit-economics/reports/figures/waterfall.png)](04-unit-economics/) | [![Advertising cost thresholds](06-advertising-analytics/reports/figures/sku_drr.png)](06-advertising-analytics/) |
+| [![Декомпозиция выручки](04-unit-economics/reports/figures/waterfall.png)](04-unit-economics/) | [![Рекламные затраты и пороги окупаемости](06-advertising-analytics/reports/figures/sku_drr.png)](06-advertising-analytics/) |
 
-## Methodology & reproducibility
+## Методология и воспроизводимость
 
-- 5,840 simulated daily observations · 8 SKUs · 2 fictional marketplaces.
-- 7 executed notebooks and 19 locally verified unit checks.
-- No confidential company data. All numerical results are illustrative, not realized employer outcomes.
-- ETL validated locally with mock HTTP and SQLite; PostgreSQL and Airflow are deployment examples.
-- Contributions have different cost definitions in the pricing and financial cases; see each project for details.
+- 5 840 дневных наблюдений · 8 SKU · 2 условных маркетплейса.
+- 7 выполненных Jupyter Notebook и 19 успешно пройденных локальных тестов.
+- Конфиденциальные данные работодателя не использованы. Все числовые результаты являются модельными, а не фактически достигнутым коммерческим эффектом.
+- ETL проверен локально на тестовом HTTP API и SQLite; PostgreSQL и Airflow представлены как примеры развёртывания.
+- В ценовом кейсе и финансовых проектах используются разные определения маржинального дохода, подробности указаны в документации.
 
-Each project runs independently using its documented setup instructions.
+Каждый проект запускается отдельно по инструкции в его README.
 
-## Contact
+## Контакты
 
 [Email](mailto:lagkueva.dana@yandex.ru) · [Telegram](https://t.me/Dynassha)
