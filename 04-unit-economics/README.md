@@ -1,6 +1,14 @@
-# Marketplace unit economics
+# Marketplace Unit Economics
 
-**Independent portfolio case — synthetic coffee marketplace data. Not an employer project.**
+Translate SKU-level revenue and costs into contribution margin, price floors and fee-sensitivity scenarios.
+
+[← Portfolio](../README.md) · [Open analysis notebook](notebooks/analysis.ipynb) · [Source code](src/) · [Results](reports/) · [Data](data/)
+
+> **Snapshot:** **26.98% overall contribution margin**; two of sixteen SKU/channel segments below the 20% target.
+>
+> Independent case using synthetic data; not a deployed employer project or realized business result.
+
+---
 
 ## Business question
 
@@ -17,8 +25,8 @@ Reconcile SKU-level P&L, compute weighted contribution rates, break-even price a
 
 **Limitations:** no taxes, returns, storage or fixed overheads. Historical weighted ad cost per unit is held constant; price changes may change volume, fee and ad intensity. Price thresholds are accounting scenarios, not causal optimal prices.
 
-![waterfall.png](reports/figures/waterfall.png)
-![margin.png](reports/figures/margin.png)
+![Revenue-to-contribution bridge](reports/figures/waterfall.png)
+![Contribution margin by SKU and marketplace](reports/figures/margin.png)
 
 ## Reproduce
 
@@ -32,7 +40,7 @@ python -m unittest discover -s tests -v
 jupyter lab
 ```
 
-Open [analysis notebook](notebooks/analysis.ipynb). The notebook runs the analytical pipeline and displays results. Source data and dictionary are in `data/`, outputs are in `reports/`; `src/` contains code and a deterministic data generator. All prices/metrics are illustrative.
+Open [analysis notebook](notebooks/analysis.ipynb). The notebook runs the analytical pipeline and displays results. Source data and dictionary are in `data/`, outputs are in `reports/`; `src/` contains code and a deterministic data generator. All prices and metrics are illustrative.
 
 ## Output tables
 
