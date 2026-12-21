@@ -1,6 +1,14 @@
-# Assortment performance & ABC/XYZ
+# Assortment Analytics · ABC/XYZ
 
-**Independent portfolio case — synthetic coffee marketplace data. Not an employer project.**
+Identify revenue concentration, stability of demand and candidates for availability or assortment review.
+
+[← Portfolio](../README.md) · [Open analysis notebook](notebooks/analysis.ipynb) · [Source code](src/) · [Results](reports/) · [Data](data/)
+
+> **Snapshot:** **30.85% of revenue** concentrated in the two highest-revenue products.
+>
+> Independent case using synthetic data; not a deployed employer project or realized business result.
+
+---
 
 ## Business question
 
@@ -16,8 +24,8 @@ Identify revenue concentration, sales variability and portfolio actions at SKU l
 
 **Limitations:** censoring may select unusually low-demand weeks; CV is sensitive to seasonality; ABC thresholds are policy parameters. Do not delist solely by category. Add regional demand, strategic role and substitution to production decisions.
 
-![pareto.png](reports/figures/pareto.png)
-![portfolio.png](reports/figures/portfolio.png)
+![ABC revenue concentration](reports/figures/pareto.png)
+![Revenue and margin portfolio matrix](reports/figures/portfolio.png)
 
 ## Reproduce
 
@@ -31,7 +39,7 @@ python -m unittest discover -s tests -v
 jupyter lab
 ```
 
-Open [analysis notebook](notebooks/analysis.ipynb). The notebook runs the analytical pipeline and displays results. Source data and dictionary are in `data/`, outputs are in `reports/`; `src/` contains code and a deterministic data generator. All prices/metrics are illustrative.
+Open [analysis notebook](notebooks/analysis.ipynb). The notebook runs the analytical pipeline and displays results. Source data and dictionary are in `data/`, outputs are in `reports/`; `src/` contains code and a deterministic data generator. All prices and metrics are illustrative.
 
 ## Output tables
 
