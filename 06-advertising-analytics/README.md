@@ -1,6 +1,14 @@
-# Marketplace advertising efficiency
+# Advertising Efficiency
 
-**Independent portfolio case — synthetic coffee marketplace data. Not an employer project.**
+Compare ad costs and attributed performance with economics-based break-even thresholds.
+
+[← Portfolio](../README.md) · [Open analysis notebook](notebooks/analysis.ipynb) · [Source code](src/) · [Results](reports/) · [Data](data/)
+
+> **Snapshot:** **5.32% attributed DRR** overall; two SKU/channel combinations flagged for review.
+>
+> Independent case using synthetic data; not a deployed employer project or realized business result.
+
+---
 
 ## Business question
 
@@ -16,8 +24,8 @@ Assess attributed advertising performance by SKU and marketplace, compare with c
 
 **Limitations:** attribution is not causal incremental revenue. The cost proxy assumes attributed orders have the segment-average cost mix; attribution window, cross-SKU halo, organic cannibalization, returns and tax are not modeled. Validate with holdout experiments before changing budget.
 
-![efficiency.png](reports/figures/efficiency.png)
-![sku_drr.png](reports/figures/sku_drr.png)
+![Monthly advertising efficiency](reports/figures/efficiency.png)
+![Advertising cost versus contribution threshold](reports/figures/sku_drr.png)
 
 ## Reproduce
 
@@ -31,7 +39,7 @@ python -m unittest discover -s tests -v
 jupyter lab
 ```
 
-Open [analysis notebook](notebooks/analysis.ipynb). The notebook runs the analytical pipeline and displays results. Source data and dictionary are in `data/`, outputs are in `reports/`; `src/` contains code and a deterministic data generator. All prices/metrics are illustrative.
+Open [analysis notebook](notebooks/analysis.ipynb). The notebook runs the analytical pipeline and displays results. Source data and dictionary are in `data/`, outputs are in `reports/`; `src/` contains code and a deterministic data generator. All prices and metrics are illustrative.
 
 ## Output tables
 
