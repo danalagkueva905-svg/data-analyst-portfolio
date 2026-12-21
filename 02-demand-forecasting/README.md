@@ -1,6 +1,14 @@
-# Demand forecasting & inventory planning
+# Demand Forecasting & Inventory
 
-**Independent portfolio case — synthetic coffee marketplace data. Not an employer project.**
+Forecast seven-day demand with time-aware validation and convert the result into a replenishment plan.
+
+[← Portfolio](../README.md) · [Open analysis notebook](notebooks/analysis.ipynb) · [Source code](src/) · [Results](reports/) · [Data](data/)
+
+> **Snapshot:** **9.50% holdout WAPE** for boosting vs 11.96% for the baseline; calibration determines the replenishment method.
+>
+> Independent case using synthetic data; not a deployed employer project or realized business result.
+
+---
 
 ## Business question
 
@@ -18,8 +26,8 @@ Forecast the next seven days of unconstrained demand at SKU × marketplace level
 
 **Limitations:** pooled calibration is not a service-level guarantee; overlapping forecast windows make errors dependent; stockout exclusion may bias samples. Inbound assumed available within seven days, no lead-time variance or capacity constraint. Synthetic snapshot is separate from historical available-to-sell. No LightGBM dependency: scikit-learn histogram boosting is used.
 
-![forecast.png](reports/figures/forecast.png)
-![replenishment.png](reports/figures/replenishment.png)
+![Seven-day holdout forecast](reports/figures/forecast.png)
+![Recommended replenishment by SKU and marketplace](reports/figures/replenishment.png)
 
 ## Reproduce
 
@@ -33,7 +41,7 @@ python -m unittest discover -s tests -v
 jupyter lab
 ```
 
-Open [analysis notebook](notebooks/analysis.ipynb). The notebook runs the analytical pipeline and displays results. Source data and dictionary are in `data/`, outputs are in `reports/`; `src/` contains code and a deterministic data generator. All prices/metrics are illustrative.
+Open [analysis notebook](notebooks/analysis.ipynb). The notebook runs the analytical pipeline and displays results. Source data and dictionary are in `data/`, outputs are in `reports/`; `src/` contains code and a deterministic data generator. All prices and metrics are illustrative.
 
 ## Output tables
 
